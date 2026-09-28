@@ -71,6 +71,18 @@ case "{{ cookiecutter.documentation_tool }}" in
         ;;
 esac
 
+# Starter architecture diagram. Skipped when a project already has its own JSON.
+ARCHIFY_PROJECT_NAME=$(cat <<'ARCHIFY_PROJECT_NAME_EOF'
+{{ cookiecutter.project_name }}
+ARCHIFY_PROJECT_NAME_EOF
+)
+export ARCHIFY_PROJECT_NAME
+export ARCHIFY_PROJECT_SLUG="{{ cookiecutter.project_slug }}"
+export ARCHIFY_USE_DOCKER="{{ cookiecutter.use_docker }}"
+if [ -f "scripts/refresh_architecture_diagram.py" ]; then
+    python3 scripts/refresh_architecture_diagram.py --init-only
+fi
+
 # Initialize git repository
 if command -v git &> /dev/null; then
     if [ ! -d ".git" ]; then

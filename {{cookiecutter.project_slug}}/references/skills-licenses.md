@@ -13,6 +13,7 @@
 | [karpathy-guidelines](https://github.com/multica-ai/andrej-karpathy-skills.git) | MIT | MIT |
 | [i-have-adhd](https://github.com/ayghri/i-have-adhd.git) | MIT | MIT |
 | [caveman](https://github.com/JuliusBrussee/caveman.git) | MIT | MIT |
+| [archify](https://github.com/tt-a1i/archify.git) | MIT | MIT |
 
 ## Related tools (not vendored via skills-manifest)
 

@@ -6,6 +6,7 @@ This guide covers day-0 and day-1 work after Cookiecutter creates the project: e
 
 - Python 3.10+
 - {% if cookiecutter.dependency_manager == 'poetry' %}Poetry{% elif cookiecutter.dependency_manager == 'uv' %}uv{% else %}pip (and a virtual environment){% endif %}
+- Node.js 18 or newer, plus Chrome or Chromium, if you refresh the architecture diagram locally
 - [Cursor](https://cursor.sh/) IDE (for rules, skills, and slash commands)
 {% if cookiecutter.use_docker == 'y' %}- Docker and Docker Compose (optional, if you use containers)
 {% endif %}- Git
@@ -71,6 +72,7 @@ This guide covers day-0 and day-1 work after Cookiecutter creates the project: e
 | References | `references/` | Checklists (definition of done, testing, security, performance) |
 | Hooks | `.cursor/hooks.json` | Optional Shell rewrite through RTK when installed |
 | graphify | `.cursor/rules/graphify.mdc` | Prefer `graphify query` for architecture questions when `graphify-out/graph.json` exists |
+| archify | `.cursor/rules/archify-diagram.mdc` | Keep the README runtime diagram aligned with `docs/diagrams/runtime.architecture.json` |
 
 Plain chat does **not** dump every skill into context or run the lifecycle for you. Always-on rules apply; the agent should load matching skills when relevant. For the designed workflow, **invoke the slash commands** yourself.
 
@@ -126,7 +128,7 @@ pre-commit run --all-files
 {% endif %}
 {% if cookiecutter.use_makefile == 'y' %}
 
-Makefile shortcuts: `make format`, `make lint`, `make type-check`, `make test`, `make run`.
+Makefile shortcuts: `make format`, `make lint`, `make type-check`, `make test`, `make run`, `make diagram`.
 {% endif %}
 {% if cookiecutter.use_docker == 'y' %}
 
@@ -146,6 +148,8 @@ Validate that the image installs and runs the `src/` package before relying on i
 ### CI
 
 This project includes {% if cookiecutter.ci_cd == 'github-actions' %}GitHub Actions (`.github/workflows/`){% elif cookiecutter.ci_cd == 'gitlab-ci' %}GitLab CI (`.gitlab-ci.yml`){% elif cookiecutter.ci_cd == 'circleci' %}CircleCI (`.circleci/config.yml`){% endif %}. Push a branch and confirm lint, tests, and security jobs match what you run locally. Prefer locked/reproducible installs in CI when your manager supports them.
+
+The architecture-diagram job runs only for a merge request into `main` and for pushes to `main`. Other branches leave the picture unchanged. See [How to update the architecture diagram](#how-to-update-the-architecture-diagram).
 {% endif %}
 
 ## Optional: RTK
@@ -171,6 +175,56 @@ The project hook is fail-open: if RTK is missing, Shell commands still run.
 The always-on rule `.cursor/rules/graphify.mdc` tells agents to prefer `graphify query` over reading the whole tree when `graphify-out/graph.json` exists. See `.cursor/skills/graphify/SKILL.md`.
 
 Optional: set `GEMINI_API_KEY` before `make graph` for richer semantic extraction on markdown docs.
+
+Graphify output stays in `graphify-out/`, which git ignores. Agents use it for codebase questions. The README picture is the Archify diagram described next.
+
+## How to update the architecture diagram
+
+The Architecture section of the README and `docs/ARCHITECTURE.md` show how this project runs. That picture is drawn from `docs/diagrams/runtime.architecture.json`. Update the file when the runtime changes, then render it so readers see the current system. Rendering uses Node.js on your machine through the vendored Archify CLI.
+
+### Prerequisites
+
+- Node.js 18 or newer. Check with `node --version`.
+- Google Chrome or Chromium, so the README can include a still image.
+- Cursor, if you want the agent to rewrite the diagram source. You can also edit the JSON yourself.
+
+### Steps
+
+1. Open `docs/diagrams/runtime.architecture.json`.
+2. Ask Cursor to follow `.cursor/skills/archify/SKILL.md` and change the diagram so it matches the runtime you shipped: entry point, services, storage, Docker, or CI. Keep component ids stable when the meaning did not change.
+3. Leave the HTML comments `archify:runtime:start` and `archify:runtime:end` in `README.md` and `docs/ARCHITECTURE.md`. The renderer replaces only the text between those comments.
+4. From the project root, run {% if cookiecutter.use_makefile == 'y' %}`make diagram`{% else %}`python3 scripts/refresh_architecture_diagram.py --require-png`{% endif %}.
+5. Open `README.md` and `docs/ARCHITECTURE.md`. Confirm the picture and the link labeled "Open the interactive diagram".
+6. Commit `docs/diagrams/`, `README.md`, and `docs/ARCHITECTURE.md` with the code change.
+
+### Expected results
+
+- `docs/diagrams/runtime.html` opens in a browser and can be clicked through.
+- `docs/diagrams/runtime.png` is the still image shown on GitHub and GitLab.
+- Both documents show that image and a link to the HTML file.
+- Running the same command again changes nothing when the JSON did not change.
+
+### Troubleshooting
+
+- **Node.js is required:** Install Node.js 22, then run the render command again.
+- **Vendored Archify CLI is missing:** Run `./scripts/update-skills.sh` so `.cursor/skills/archify` is present.
+- **Render was not stable:** The HTML differed between two renders, so nothing was published. Run the command again. If it still fails, simplify the diagram JSON.
+- **Chrome is missing:** Install Google Chrome, set `ARCHIFY_CHROME` to that browser's path, and render again.
+- **Markers are missing:** Put the start and end comments back around the Architecture picture in both files, then render again.
+
+### Where CI updates the picture
+
+{% if cookiecutter.ci_cd == 'none' %}
+This project was generated without a CI system. The diagram changes only when someone runs the render command locally.
+{% elif cookiecutter.ci_cd == 'github-actions' %}
+The GitHub Actions job **Architecture diagram** runs on a pull request whose base branch is `main`, and on every push to `main`. When the rendered files change, the job commits them and pushes with `[skip ci]` in the message. The workflow token can push on this repository. Pull requests from a fork are skipped. A push whose message already contains `[skip ci]` does not start the job again.
+{% elif cookiecutter.ci_cd == 'gitlab-ci' %}
+The GitLab job `diagram` runs on a merge request targeting `main`, and on a push to `main`. When the rendered files change, the job pushes them. Create a project variable named `DIAGRAM_PUSH_TOKEN` with permission to push to the branch. The built-in job token cannot push. A pipeline whose commit message contains `[skip ci]` does not run the job.
+{% elif cookiecutter.ci_cd == 'circleci' %}
+The CircleCI job `diagram` refreshes the picture only when the branch is `main`, or when the pull request base is `main`. Set `DIAGRAM_PUSH_TOKEN` to a token that can push to the repository. Other branches exit without changing files. A commit message that contains `[skip ci]` skips the refresh.
+{% endif %}
+
+Everyday commands are earlier in this guide. Longer structure notes stay in [ARCHITECTURE.md](ARCHITECTURE.md). Agent codebase questions use the graphify graph above.
 
 ## Ponytail (always on)
 
@@ -215,6 +269,8 @@ Treat the generated tree as a starting point, not a finished product:
 | Pre-commit fails on commit | Run `{% if cookiecutter.dependency_manager == 'poetry' %}poetry run {% elif cookiecutter.dependency_manager == 'uv' %}uv run {% endif %}pre-commit run --all-files`, fix reported issues, commit again. |
 | `/build auto` stops immediately | Create a real spec first (`/spec` → `SPEC.md`). A README alone does not count. |
 | graphify query fails | Run `make graph-install && make graph` first. Confirm `graphify-out/graph.json` exists. |
+| Architecture picture is the starter diagram | Update `docs/diagrams/runtime.architecture.json`, then follow [How to update the architecture diagram](#how-to-update-the-architecture-diagram). |
+| Diagram job fails to push | On GitHub, confirm the workflow has permission to write contents. On GitLab or CircleCI, set `DIAGRAM_PUSH_TOKEN`. |
 | Wrong repo / wrong tooling | You may still have the Cookiecutter template open. Close it and open the generated project folder. |
 | Docker run fails | Confirm the image installs the package and that `PYTHONPATH` / entrypoint match `src/`. |
 
@@ -222,7 +278,7 @@ Treat the generated tree as a starting point, not a finished product:
 
 - [README.md](../README.md) — install and run
 - [CONTRIBUTING.md](CONTRIBUTING.md) — PRs, style, commits
-- [ARCHITECTURE.md](ARCHITECTURE.md) — structure and design notes
+- [ARCHITECTURE.md](ARCHITECTURE.md) — structure, design notes, and the runtime diagram
 - [CURSOR_AGENT_SKILLS.md](CURSOR_AGENT_SKILLS.md) — skills and slash commands
 - [references/definition-of-done.md](../references/definition-of-done.md) — standing quality bar
 - [references/testing-patterns.md](../references/testing-patterns.md) — testing guidance

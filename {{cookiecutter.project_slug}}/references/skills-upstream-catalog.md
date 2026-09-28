@@ -16,6 +16,7 @@ To add more skills, edit `scripts/skills-manifest.json` and run `./scripts/updat
 - **karpathy-guidelines**: https://github.com/multica-ai/andrej-karpathy-skills.git (MIT)
 - **i-have-adhd**: https://github.com/ayghri/i-have-adhd.git (MIT)
 - **caveman**: https://github.com/JuliusBrussee/caveman.git (MIT)
+- **archify**: https://github.com/tt-a1i/archify.git (MIT)
 
 ## Full upstream catalogs (not all vendored)
 

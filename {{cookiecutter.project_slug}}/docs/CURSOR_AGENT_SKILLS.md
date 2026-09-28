@@ -15,6 +15,7 @@ See also: [references/skills-upstream-catalog.md](../references/skills-upstream-
 | `karpathy-guidelines.mdc` | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Think first, surgical diffs |
 | `i-have-adhd.mdc` | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Action-first output formatting |
 | `graphify.mdc` | Template | Knowledge-graph queries |
+| `archify-diagram.mdc` | Template | README and ARCHITECTURE runtime diagram |
 
 **Precedence:** template non-negotiables → ponytail → karpathy → i-have-adhd → domain skills.
 
@@ -106,6 +107,10 @@ Curated subset: `skill-creator`, `mcp-builder`, `webapp-testing`, `doc-coauthori
 - **`rtk-token-optimization`** — RTK shell compression; hook in `.cursor/hooks.json`
 - **`awesome-agentic-patterns`** — live-fetch [agentic-patterns.com/llms.txt](https://agentic-patterns.com/llms.txt)
 - **`graphify`** — repo knowledge graph (`make graph`, `graphify query`)
+
+## Runtime diagram ([Archify](https://github.com/tt-a1i/archify))
+
+Vendored at `.cursor/skills/archify` from tag `v3.0.0`. The agent uses that skill to edit `docs/diagrams/runtime.architecture.json`. The local CLI then renders the README and `docs/ARCHITECTURE.md`. Rendering does not use a model API key. Steps: [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram).
 
 ## Maintenance
 

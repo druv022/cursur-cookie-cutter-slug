@@ -89,6 +89,7 @@ feat: add user authentication endpoint
 ### Documentation
 
 - Update README.md if needed
+- If the runtime changed, update `docs/diagrams/runtime.architecture.json` and follow [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram)
 - Add docstrings to all public functions and classes
 - Update API documentation if applicable
 - Keep CHANGELOG.md updated
@@ -105,7 +106,7 @@ feat: add user authentication endpoint
 
 - [ ] Code follows style guidelines
 - [ ] Tests added/updated and passing
-- [ ] Documentation updated
+- [ ] Documentation updated, including the architecture diagram when the runtime changed
 - [ ] Type hints added
 - [ ] Pre-commit hooks passing
 - [ ] No merge conflicts

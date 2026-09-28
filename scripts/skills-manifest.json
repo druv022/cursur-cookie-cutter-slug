@@ -209,6 +209,17 @@
         "skills_path": "skills"
       },
       "skills": ["caveman"]
+    },
+    {
+      "id": "archify",
+      "repo": "https://github.com/tt-a1i/archify.git",
+      "ref": "v3.0.0",
+      "license_note": "MIT",
+      "install": {
+        "type": "allowlist",
+        "skills_path": "."
+      },
+      "skills": ["archify"]
     }
   ],
   "reference_catalogs": [

@@ -159,3 +159,64 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  diagram:
+    name: Architecture diagram
+    if: |
+      (
+        github.event_name == 'pull_request' &&
+        github.base_ref == 'main' &&
+        github.event.pull_request.head.repo.full_name == github.repository
+      ) || (
+        github.event_name == 'push' &&
+        github.ref == 'refs/heads/main' &&
+        !contains(github.event.head_commit.message, '[skip ci]')
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${% raw %}{{ github.event.pull_request.head.ref || github.ref }}{% endraw %}
+          token: ${% raw %}{{ secrets.GITHUB_TOKEN }}{% endraw %}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Chrome
+        run: |
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+
+      - name: Refresh architecture diagram
+        env:
+          ARCHIFY_CHROME: /usr/bin/google-chrome
+          ARCHIFY_CHROME_NO_SANDBOX: "1"
+          ARCHIFY_COMMIT_MESSAGE: ${% raw %}{{ github.event.head_commit.message }}{% endraw %}
+        run: |
+          set -eu
+          code=0
+          python3 scripts/refresh_architecture_diagram.py --check-trigger || code=$?
+          if [ "$code" -eq 10 ]; then
+            echo "Diagram refresh skipped."
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          python3 scripts/refresh_architecture_diagram.py --require-png
+
+      - name: Commit diagram updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/ARCHITECTURE.md docs/diagrams
+          if git diff --cached --quiet; then
+            echo "Diagram already current."
+          else
+            git commit -m "Update architecture diagram [skip ci]"
+            git push
+          fi

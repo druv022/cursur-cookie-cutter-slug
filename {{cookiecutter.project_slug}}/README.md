@@ -17,18 +17,29 @@
 {% endif %}
 - Cursor IDE optimized: multi-upstream agent skills, lifecycle slash commands, Ponytail YAGNI, Karpathy + i-have-adhd output rules, and optional RTK compression
 
+## Architecture
+
+The picture below is rendered from `docs/diagrams/runtime.architecture.json`. To change it, follow [How to update the architecture diagram](docs/DEVELOPMENT.md#how-to-update-the-architecture-diagram).
+
+<!-- archify:runtime:start -->
+
+The runtime diagram is generated when a merge request targets `main` and when commits land on `main`.
+
+<!-- archify:runtime:end -->
+
 ## Cursor / AI tooling
 
 This project ships Cursor Agent configuration under `.cursor/`:
 
 | Layer | Path | Purpose |
 |-------|------|---------|
-| Rules | `.cursor/rules/*.mdc` | Router, ponytail, karpathy, i-have-adhd, graphify |
-| Skills | `.cursor/skills/` | addyosmani lifecycle + superpowers, mattpocock, anthropic, UI/taste, local RTK/graphify/agentic |
+| Rules | `.cursor/rules/*.mdc` | Router, ponytail, karpathy, i-have-adhd, graphify, archify |
+| Skills | `.cursor/skills/` | addyosmani lifecycle + superpowers, mattpocock, anthropic, UI/taste, Archify, local RTK/graphify/agentic |
 | Commands | `.cursor/commands/` | `/spec` … `/ship`, `/brainstorm`, `/grill-with-docs`, `/caveman`, `/update-skills`, `/ponytail*` |
 | References | `references/` | Shared checklists (definition of done, testing, security, …) |
 | RTK hook | `.cursor/hooks.json` | Fail-open Shell rewrite through RTK when installed |
 | graphify | `.cursor/rules/graphify.mdc` | Queryable codebase knowledge graph under `graphify-out/` |
+| archify | `.cursor/rules/archify-diagram.mdc` | Runtime diagram in this README and `docs/ARCHITECTURE.md` |
 
 Greenfield flow: `/spec` → `/plan` → `/build` → `/review` → `/ship`. Optional: `/brainstorm`, `/grill-with-docs`, `/ponytail-review`.
 
@@ -39,6 +50,8 @@ Greenfield flow: `/spec` → `/plan` → `/build` → `/review` → `/ship`. Opt
 **Ponytail:** always-on YAGNI mode from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). See `SKILLS_LOCK.json` (legacy `PONYTAIL_VERSION`). Use `/ponytail lite|full|ultra|off`; `/ponytail-review` and `/ponytail-audit` for deletion-focused reviews.
 
 **Knowledge graph (graphify):** build a navigable map of code and docs with `make graph-install && make graph`, then query with `make graph-query QUERY="…"` or ask the agent **use graphify**. After code edits, `make graph-update` refreshes the AST layer cheaply. Outputs live in `graphify-out/` (gitignored). See `.cursor/skills/graphify/SKILL.md`.
+
+**Runtime diagram (Archify):** the Architecture picture and the same picture in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) come from `docs/diagrams/runtime.architecture.json`. No model API key is required. The steps, local command, and CI push token are in [How to update the architecture diagram](docs/DEVELOPMENT.md#how-to-update-the-architecture-diagram).
 
 **Development guide:** after generation, follow [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup, Cursor workflow, daily commands, and troubleshooting.
 
@@ -220,7 +233,8 @@ make docker-up
 ├── docs/
 │   ├── DEVELOPMENT.md
 │   ├── CONTRIBUTING.md
-│   └── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
+│   └── diagrams/          # runtime.architecture.json, rendered HTML and PNG
 {% if cookiecutter.documentation_tool == 'mkdocs' %}
 │   └── index.md
 {% elif cookiecutter.documentation_tool == 'sphinx' %}

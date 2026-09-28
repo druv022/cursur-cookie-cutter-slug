@@ -1,4 +1,4 @@
-.PHONY: help install install-dev test lint format type-check clean run docker-build docker-up docker-down graph-install graph graph-update graph-query update-skills
+.PHONY: help install install-dev test lint format type-check clean run docker-build docker-up docker-down graph-install graph graph-update graph-query update-skills diagram
 
 # Variables
 PYTHON := python3
@@ -148,4 +148,7 @@ graph-query: ## Query graph: make graph-query QUERY="How does X work?"
 
 update-skills: ## Re-vendor agent skills from upstream (see scripts/skills-manifest.json)
 	@./scripts/update-skills.sh
+
+diagram: ## Render docs/diagrams into README.md and docs/ARCHITECTURE.md
+	python3 scripts/refresh_architecture_diagram.py --require-png
 

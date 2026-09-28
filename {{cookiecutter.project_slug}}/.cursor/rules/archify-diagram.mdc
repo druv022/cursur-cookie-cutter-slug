@@ -1,0 +1,13 @@
+---
+description: Keep the README architecture diagram aligned with the runtime
+alwaysApply: true
+---
+
+# Architecture diagram
+
+The human-facing runtime diagram is `docs/diagrams/runtime.architecture.json`, rendered into `README.md` and `docs/ARCHITECTURE.md`.
+
+- When runtime structure changes (entry points, services, storage, Docker, or CI), update that JSON with the Archify skill at `.cursor/skills/archify/SKILL.md`.
+- Then run `make diagram` or `python3 scripts/refresh_architecture_diagram.py --require-png`.
+- Archify's CLI renders the JSON locally. Do not add a model API key.
+- Leave the `archify:runtime` HTML comment markers in both documents. CI on a merge request to `main`, and on a push to `main`, refreshes the picture from the JSON.

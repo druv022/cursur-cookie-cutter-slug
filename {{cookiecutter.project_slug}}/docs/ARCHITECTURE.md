@@ -4,10 +4,20 @@
 
 {{ cookiecutter.project_name }} is built with a modular, scalable architecture following Python best practices.
 
+The diagram below is the reader-facing map of this runtime. The source file is `docs/diagrams/runtime.architecture.json`. Update it by following [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram).
+
+<!-- archify:runtime:start -->
+
+The runtime diagram is generated when a merge request targets `main` and when commits land on `main`.
+
+<!-- archify:runtime:end -->
+
 ## Project Structure
 
 ```
 {{ cookiecutter.project_slug }}/
+├── docs/
+│   └── diagrams/              # Runtime diagram source, HTML, and PNG
 ├── src/
 │   └── {{ cookiecutter.project_slug }}/
 │       ├── __init__.py          # Package initialization
@@ -90,7 +100,12 @@ The CI/CD pipeline includes:
 2. **Testing**: Automated test execution
 3. **Security**: Dependency and code scanning
 4. **Build**: Package building and validation
-5. **Release**: Automated releases on tags
+{% if cookiecutter.ci_cd != 'none' %}
+5. **Architecture diagram**: On a merge request into `main`, and on a push to `main`, CI renders `docs/diagrams/runtime.architecture.json` into this page and the README
+6. **Release**: Automated releases on tags
+{% else %}
+5. **Architecture diagram**: Refresh it locally. This project has no CI job for the picture. See [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram).
+{% endif %}
 
 ## Dependencies
 

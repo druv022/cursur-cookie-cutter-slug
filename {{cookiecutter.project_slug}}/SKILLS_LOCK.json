@@ -173,6 +173,16 @@
         "caveman"
       ],
       "skill_count": 1
+    },
+    "archify": {
+      "ref": "v3.0.0",
+      "sha": "9286c3b9c2cef359e98586b420d769d87bcb163f",
+      "describe": "v3.0.0",
+      "repo": "https://github.com/tt-a1i/archify.git",
+      "skills": [
+        "archify"
+      ],
+      "skill_count": 1
     }
   }
 }

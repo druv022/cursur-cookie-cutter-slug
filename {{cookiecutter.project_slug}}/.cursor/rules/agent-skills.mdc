@@ -37,6 +37,7 @@ Caveman (`.cursor/skills/caveman/`) is opt-in via `/caveman` only; it overrides 
 - **Autonomous multi-step execution:** `subagent-driven-development`, `executing-plans`, `writing-plans` (superpowers).
 - **Token-compressed replies:** `/caveman` → `caveman` skill (session opt-in).
 - **Refresh vendored skills:** `/update-skills` → run `./scripts/update-skills.sh`.
+- **README architecture diagram:** update `docs/diagrams/runtime.architecture.json` with `.cursor/skills/archify/SKILL.md`, then run `make diagram`. See `.cursor/rules/archify-diagram.mdc`.
 
 ## Project precedence
 

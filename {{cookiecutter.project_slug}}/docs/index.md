@@ -5,6 +5,7 @@
 ## Quick links
 
 - [Development](DEVELOPMENT.md)
+- [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram)
 - [Architecture](ARCHITECTURE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Cursor agent skills](CURSOR_AGENT_SKILLS.md)

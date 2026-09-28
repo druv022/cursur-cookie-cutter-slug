@@ -5,13 +5,14 @@ A cookiecutter template for creating Python projects optimized for Cursor IDE wi
 ## Features
 
 - **Python-focused**: Modern Python project structure with type hints
-- **Cursor IDE optimized**: Multi-upstream agent skills (addyosmani, superpowers, mattpocock, anthropic, taste, UI/UX, karpathy, i-have-adhd, caveman) + RTK + graphify + ponytail; `/update-skills` refresh command
+- **Cursor IDE optimized**: Multi-upstream agent skills (addyosmani, superpowers, mattpocock, anthropic, taste, UI/UX, karpathy, i-have-adhd, caveman, Archify) + RTK + graphify + ponytail; `/update-skills` refresh command
 - **Best practices**: Pre-configured with modern tooling (Black, Ruff, MyPy, Pytest)
 - **Flexible environments**: Choose Poetry, uv, pip, or pip-tools for dependency management
 - **CI/CD ready**: GitHub Actions workflows included
 - **Docker support**: Development and production containers
 - **Pre-commit hooks**: Automated code quality checks
 - **Comprehensive documentation**: README, CONTRIBUTING, and ARCHITECTURE docs
+- **Runtime diagrams**: generated projects keep an Archify picture in README and ARCHITECTURE. Local render uses Node.js and needs no API key. CI refreshes it on a merge request to `main` and on commits to `main`
 
 ## Quick Start
 
@@ -68,8 +69,8 @@ You'll be prompted for:
 │   └── sync-ponytail.sh       # Wrapper: ponytail only
 └── {{cookiecutter.project_slug}}/
     ├── .cursor/
-    │   ├── rules/             # Router, ponytail, karpathy, i-have-adhd, graphify
-    │   ├── skills/            # ~78 vendored + local RTK/agentic/graphify
+    │   ├── rules/             # Router, ponytail, karpathy, i-have-adhd, graphify, archify
+    │   ├── skills/            # Vendored skills including Archify, plus local RTK/agentic/graphify
     │   ├── commands/          # Lifecycle, brainstorm, grill, caveman, update-skills, ponytail*
     │   ├── agents/
     │   ├── hooks.json
@@ -79,7 +80,8 @@ You'll be prompted for:
     ├── scripts/
     │   ├── skills-manifest.json
     │   ├── sync_skills.py
-    │   └── update-skills.sh   # Generated-project refresh
+    │   ├── update-skills.sh   # Generated-project refresh
+    │   └── refresh_architecture_diagram.py
     ├── RTK_VERSION
     ├── scripts/install-rtk.sh
     ├── scripts/install-graphify.sh
@@ -107,12 +109,15 @@ You'll be prompted for:
   - Testing across multiple Python versions
   - Security scanning
   - Package building
+  - Architecture diagram refresh on pull requests into `main` and on pushes to `main`
   - Automated releases
+
+The same diagram job is included when you choose GitLab CI or CircleCI. Those two need a `DIAGRAM_PUSH_TOKEN` that can push to the branch. GitHub Actions uses the workflow token. Generated projects explain the steps in `docs/DEVELOPMENT.md` under "How to update the architecture diagram".
 
 ### Cursor IDE Integration
 
-- **Rules** (`.cursor/rules/*.mdc`): Router, ponytail (YAGNI), karpathy (think first), i-have-adhd (action-first output), graphify.
-- **Skills** (`.cursor/skills/`): Curated bundle from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [anthropics/skills](https://github.com/anthropics/skills), [awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/leonxlnx/taste-skill), [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), [i-have-adhd](https://github.com/ayghri/i-have-adhd), [caveman](https://github.com/JuliusBrussee/caveman), plus local RTK/agentic-patterns/graphify and [ponytail](https://github.com/DietrichGebert/ponytail).
+- **Rules** (`.cursor/rules/*.mdc`): Router, ponytail (YAGNI), karpathy (think first), i-have-adhd (action-first output), graphify, archify diagram.
+- **Skills** (`.cursor/skills/`): Curated bundle from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [anthropics/skills](https://github.com/anthropics/skills), [awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/leonxlnx/taste-skill), [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), [i-have-adhd](https://github.com/ayghri/i-have-adhd), [caveman](https://github.com/JuliusBrussee/caveman), [Archify](https://github.com/tt-a1i/archify) (`v3.0.0`), plus local RTK/agentic-patterns/graphify and [ponytail](https://github.com/DietrichGebert/ponytail).
 - **Commands**: lifecycle (`/spec` … `/ship`), `/brainstorm`, `/grill-with-docs`, `/caveman`, `/update-skills`, `/ponytail*`
 - **Lock file**: `SKILLS_LOCK.json` records pinned SHAs for every upstream source.
 
@@ -138,9 +143,10 @@ Local skills (`rtk-token-optimization`, `awesome-agentic-patterns`, `graphify`) 
 
 ### Documentation
 
-- README template with setup instructions
+- README template with setup instructions and an Architecture picture
 - CONTRIBUTING guidelines
 - ARCHITECTURE documentation
+- A how-to in the generated `docs/DEVELOPMENT.md`: "How to update the architecture diagram"
 
 ## Customization
 

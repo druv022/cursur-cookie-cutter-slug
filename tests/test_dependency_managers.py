@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -66,6 +67,15 @@ def test_dependency_manager_variant(
     assert (output_path / "requirements-dev.txt").exists() is requirements_expected
     assert command in readme
     assert "{{ cookiecutter.dependency_manager }}" not in pyproject_text
+    assert "<!-- archify:runtime:start -->" in readme
+    assert "<!-- archify:runtime:start -->" in (output_path / "docs/ARCHITECTURE.md").read_text(
+        encoding="utf-8"
+    )
+    diagram = json.loads(
+        (output_path / "docs/diagrams/runtime.architecture.json").read_text(encoding="utf-8")
+    )
+    assert any(item["id"] == "docker" for item in diagram["components"])
+    assert (output_path / "scripts/refresh_architecture_diagram.py").is_file()
 
 
 def test_uv_variant_uses_uv_across_development_surfaces(
@@ -148,4 +158,15 @@ def test_uv_variant_renders_selected_ci_pipeline(
     assert expected_bandit_install in pipeline
     assert "bandit -r . -ll" in pipeline
     assert "poetry run bandit" not in pipeline
+    assert "refresh_architecture_diagram.py" in pipeline
+    diagram_gate = {
+        "github-actions": "github.base_ref == 'main'",
+        "gitlab-ci": 'CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"',
+        "circleci": "--check-trigger",
+    }
+    assert diagram_gate[ci_cd] in pipeline
+    diagram = json.loads(
+        (output_path / "docs/diagrams/runtime.architecture.json").read_text(encoding="utf-8")
+    )
+    assert all(item["id"] != "docker" for item in diagram["components"])
     assert "uv run --with bandit" not in pipeline
