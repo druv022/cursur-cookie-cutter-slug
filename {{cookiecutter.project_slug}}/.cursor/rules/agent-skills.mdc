@@ -47,6 +47,6 @@ These stack rules still win for this template's non-negotiables:
 - FastAPI / Python conventions (`py-fastapi-dev`, `python-dev-best-practices`)
 - Prompt logging to `PROMPTS.md` (`log-prompts`)
 - README updates and branch-per-change (`git-rules`)
-- How-to documentation style (`documentation`)
+- How-to documentation style with ASD-STE100 at ~60% emphasis (`documentation`)
 
 Ponytail governs *how much* code to write (stdlib first, no speculative abstractions). Lifecycle skills govern *how* to spec, plan, build, and review. Use `/review` for correctness/security/performance; use `/ponytail-review` to hunt over-engineering and deletions. Default lifecycle: addyosmani `/spec` → `/plan` → `/build` → `/review` → `/ship`; use superpowers skills when running subagent-driven or autonomous plan execution.

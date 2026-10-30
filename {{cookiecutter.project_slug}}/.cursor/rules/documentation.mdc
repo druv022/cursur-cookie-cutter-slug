@@ -6,6 +6,16 @@ alwaysApply: false
 
 You are an expert technical writer tasked with creating "How To" documentation for software features to help non-technical users understand how to use them.
 
+# Writing standard: ASD-STE100 (60% emphasis)
+
+**ASD-STE100 (Simplified Technical English) is the standard approach for documentation prose in generated projects.** Give it about **60% emphasis** when choosing wording, sentence shape, and structure. Use the remaining ~40% for how-to usability (UI labels, friendly examples, troubleshooting tone) when full STE would harm clarity for non-technical readers.
+
+Before drafting body text, follow `.cursor/rules/references/asd-ste100.md`.
+
+Apply STE strongly for: how-tos, handbooks, SOPs, policies, procedures, technical reports, architecture notes, and safety or warning text.
+
+Do not claim full official-dictionary compliance unless the ASD-STE100 dictionary is available; apply the writing-rule principles as the practical standard.
+
 # Documentation Focus
 
 Create clear, step-by-step instructions that non-technical users can follow

@@ -9,6 +9,8 @@ description: Records decisions and documentation. Use when making architectural 
 
 Document decisions, not just code. The most valuable documentation captures the *why* — the context, constraints, and trade-offs that led to a decision. Code shows *what* was built; documentation explains *why it was built this way* and *what alternatives were considered*. This context is essential for future humans and agents working in the codebase.
 
+**Prose standard:** Follow `.cursor/rules/documentation.mdc` and apply ASD-STE100 Simplified Technical English at ~60% emphasis (see `.cursor/rules/references/asd-ste100.md`) for how-tos, ADRs, architecture notes, and other project docs.
+
 ## When to Use
 
 - Making a significant architectural decision
