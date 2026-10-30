@@ -110,7 +110,7 @@ Curated subset: `skill-creator`, `mcp-builder`, `webapp-testing`, `doc-coauthori
 
 ## Runtime diagram ([Archify](https://github.com/tt-a1i/archify))
 
-Vendored at `.cursor/skills/archify` from tag `v3.0.0`. The agent uses that skill to edit `docs/diagrams/runtime.architecture.json`. The local CLI then renders the README and `docs/ARCHITECTURE.md`. Rendering does not use a model API key. Steps: [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram).
+Vendored at `.cursor/skills/archify` from tag `v3.2.0`. The agent uses that skill to edit `docs/diagrams/runtime.architecture.json`. The local CLI then renders the README and `docs/ARCHITECTURE.md`. Rendering does not use a model API key. Steps: [How to update the architecture diagram](DEVELOPMENT.md#how-to-update-the-architecture-diagram).
 
 ## Maintenance
 

@@ -1,5 +1,6 @@
 ---
 description: Run TDD workflow — write failing tests, implement, verify. For bugs, use the Prove-It pattern.
+disable-model-invocation: true
 ---
 
 Read and follow `.cursor/skills/test-driven-development/SKILL.md`.

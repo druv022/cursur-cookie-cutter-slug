@@ -17,7 +17,7 @@
     {
       "id": "addyosmani-agent-skills",
       "repo": "https://github.com/addyosmani/agent-skills.git",
-      "ref": "0.6.4",
+      "ref": "0.6.14",
       "license_note": "MIT",
       "install": {
         "type": "full-tree",
@@ -31,7 +31,7 @@
     {
       "id": "ponytail",
       "repo": "https://github.com/DietrichGebert/ponytail.git",
-      "ref": "v4.8.4",
+      "ref": "v5.3.3",
       "license_note": "MIT",
       "install": {
         "type": "ponytail",
@@ -213,7 +213,7 @@
     {
       "id": "archify",
       "repo": "https://github.com/tt-a1i/archify.git",
-      "ref": "v3.0.0",
+      "ref": "v3.2.0",
       "license_note": "MIT",
       "install": {
         "type": "allowlist",
@@ -254,6 +254,11 @@
       "name": "update-skills",
       "description": "Re-vendor agent skills from upstream GitHub repos",
       "script": "scripts/update-skills.sh"
+    },
+    {
+      "name": "constraints",
+      "description": "Define and enforce this project's quality bar (CONSTRAINTS.md)",
+      "skill": "constraint-driven-development"
     }
   ]
 }

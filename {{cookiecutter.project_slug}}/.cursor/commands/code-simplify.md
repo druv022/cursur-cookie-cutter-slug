@@ -1,5 +1,6 @@
 ---
 description: Simplify code for clarity and maintainability — reduce complexity without changing behavior
+disable-model-invocation: true
 ---
 
 Read and follow `.cursor/skills/code-simplification/SKILL.md`.

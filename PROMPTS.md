@@ -1,5 +1,10 @@
 # Prompts Log
 
+## 2026-10-30 19:48:00 UTC-4
+
+- **Prompt**: Update the skills from their respective sources if updated. Only update as required.
+- **Context**: Bumped pinned refs (addyosmani 0.6.14, ponytail v5.3.3, archify v3.2.0) and re-synced floating sources with newer SHAs; left awesome-claude-skills and karpathy-guidelines unchanged; restored local ASD-STE100 note on documentation-and-adrs after sync.
+
 ## 2026-10-30 19:46:00 UTC-4
 
 - **Prompt**: Is ASD-STE100 used in any skills today? If not, add it to the document skill as the standard approach with 60% emphasis. Clarified: apply this in the cookiecutter slug, not Claude-only.

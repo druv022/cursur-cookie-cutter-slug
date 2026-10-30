@@ -1,5 +1,6 @@
 ---
 description: Implement tasks incrementally — build, test, verify, commit. Add "auto" to run the whole plan in one approved pass.
+disable-model-invocation: true
 ---
 
 Invoke the .cursor/skills/incremental-implementation/SKILL.md skill alongside .cursor/skills/test-driven-development/SKILL.md.

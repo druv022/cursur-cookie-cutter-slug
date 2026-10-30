@@ -42,7 +42,6 @@ The depth behind these items lives in `code-review-and-quality` (the five-axis r
 ### Documentation
 - [ ] Public interfaces, APIs, and user-facing behavior are documented
 - [ ] Architectural decisions worth preserving are recorded (see `documentation-and-adrs`)
-- [ ] If the runtime changed, `docs/diagrams/runtime.architecture.json` matches the code and the README picture was rendered (`make diagram`, or `python3 scripts/refresh_architecture_diagram.py --require-png`, or CI on a merge to `main`)
 - [ ] Documentation describes the current state in timeless language, not the change history
 
 ### Ship-readiness
