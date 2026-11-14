@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-10-30T23:49:07Z",
+  "synced_at": "2026-11-12T19:29:38Z",
   "sources": {
     "addyosmani-agent-skills": {
       "ref": "0.6.14",
@@ -7,7 +7,6 @@
       "describe": "0.6.14",
       "repo": "https://github.com/addyosmani/agent-skills.git",
       "skills": [
-        "idea-refine",
         "debugging-and-error-recovery",
         "using-agent-skills",
         "test-driven-development",
@@ -18,7 +17,6 @@
         "context-engineering",
         "frontend-ui-engineering",
         "shipping-and-launch",
-        "spec-driven-development",
         "constraint-driven-development",
         "code-review-and-quality",
         "security-and-hardening",
@@ -33,7 +31,7 @@
         "git-workflow-and-versioning",
         "documentation-and-adrs"
       ],
-      "skill_count": 25
+      "skill_count": 23
     },
     "ponytail": {
       "ref": "v5.3.3",
@@ -56,7 +54,6 @@
       "describe": "v7.0.1",
       "repo": "https://github.com/obra/superpowers.git",
       "skills": [
-        "brainstorming",
         "writing-plans",
         "executing-plans",
         "subagent-driven-development",
@@ -71,7 +68,7 @@
         "finishing-a-development-branch",
         "writing-skills"
       ],
-      "skill_count": 14
+      "skill_count": 13
     },
     "anthropics-skills": {
       "ref": "main",
@@ -114,7 +111,6 @@
         "diagnosing-bugs",
         "mp-tdd",
         "improve-codebase-architecture",
-        "to-spec",
         "implement",
         "mp-code-review",
         "domain-modeling",
@@ -123,7 +119,7 @@
         "to-tickets",
         "triage"
       ],
-      "skill_count": 12
+      "skill_count": 11
     },
     "ui-ux-pro-max": {
       "ref": "main",
@@ -184,6 +180,22 @@
         "archify"
       ],
       "skill_count": 1
+    },
+    "elephant-goldfish-model": {
+      "ref": "v0.1.1",
+      "sha": "dea7761de06ce5b51c177ebb9bba0469f24af5a4",
+      "describe": "v0.1.1",
+      "repo": "https://github.com/google/elephant-goldfish-model.git",
+      "skills": [
+        "egm-bootstrap",
+        "egm-brainstorm",
+        "egm-draft",
+        "egm-drift-report",
+        "egm-resolve",
+        "egm-review",
+        "egm-review-loop"
+      ],
+      "skill_count": 7
     }
   }
 }

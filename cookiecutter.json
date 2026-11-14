@@ -47,6 +47,7 @@
   "_copy_without_render": [
     ".cursor/skills",
     ".cursor/agents",
+    ".cursor/egm",
     "references"
   ]
 }

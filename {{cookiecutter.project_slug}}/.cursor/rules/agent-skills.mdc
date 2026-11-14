@@ -20,7 +20,8 @@ When guidance conflicts, higher items win:
 2. Ponytail YAGNI (`.cursor/rules/ponytail.mdc`) — minimal code, stdlib first
 3. Karpathy guidelines (`.cursor/rules/karpathy-guidelines.mdc`) — think first, surgical diffs, simplicity
 4. i-have-adhd output (`.cursor/rules/i-have-adhd.mdc`) — action-first formatting, numbered steps
-5. Lifecycle and domain skills (addyosmani, superpowers, mattpocock, anthropic, etc.)
+5. Elephant-Goldfish for design docs (`.cursor/skills/egm-*`, package `.cursor/egm`)
+6. Lifecycle and domain skills (addyosmani, superpowers, mattpocock, anthropic, etc.)
 
 Caveman (`.cursor/skills/caveman/`) is opt-in via `/caveman` only; it overrides verbose tone for the session, not code quality rules.
 
@@ -30,7 +31,8 @@ Caveman (`.cursor/skills/caveman/`) is opt-in via `/caveman` only; it overrides 
 - **Verbose shell / test / build / lint / git / docker output:** also load `.cursor/skills/rtk-token-optimization/SKILL.md` so commands stay token-efficient when RTK is available.
 - **Agentic applications / multi-agent systems / agent tooling / orchestration / memory / tool routing:** also load `.cursor/skills/awesome-agentic-patterns/SKILL.md` and **fetch the latest** catalogue (do not rely on memorized patterns) before proposing architecture.
 - **Minimal implementation / YAGNI / anti-over-engineering:** always-on via `.cursor/rules/ponytail.mdc`. On-demand: `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, `/ponytail-help`, or load `.cursor/skills/ponytail*/SKILL.md`.
-- **Ambiguous requirements / design before code:** `brainstorming` (superpowers), `interview-me`, or `/grill-with-docs` → `grill-with-docs`.
+- **Ambiguous requirements / design before code:** `egm-brainstorm`, then `egm-draft` and `egm-review`. Package root is `.cursor/egm`. Use `interview-me` when the goal itself is unclear. `/grill-with-docs` writes CONTEXT.md and ADRs.
+- **Existing docs vs code:** `egm-drift-report`. Document an existing codebase with `egm-bootstrap`.
 - **UI / design quality:** `taste-skill`, `ui-ux-pro-max`, `frontend-design`, `frontend-ui-engineering`.
 - **Deep debugging:** `systematic-debugging` (superpowers) or `diagnosing-bugs` (mattpocock).
 - **Architecture survey:** `improve-codebase-architecture`.
@@ -50,4 +52,4 @@ These stack rules still win for this template's non-negotiables:
 - README updates and branch-per-change (`git-rules`)
 - How-to documentation style with ASD-STE100 at ~60% emphasis (`documentation`)
 
-Ponytail governs *how much* code to write (stdlib first, no speculative abstractions). Lifecycle skills govern *how* to spec, plan, build, and review. Use `/review` for correctness/security/performance; use `/ponytail-review` to hunt over-engineering and deletions. Default lifecycle: addyosmani `/spec` → `/plan` → `/build` → `/review` → `/ship`; use superpowers skills when running subagent-driven or autonomous plan execution.
+Ponytail governs *how much* code to write (stdlib first, no speculative abstractions). Lifecycle skills govern *how* to spec, plan, build, and review. Use `/review` for correctness/security/performance; use `/ponytail-review` to hunt over-engineering and deletions. Default lifecycle: `/brainstorm` (`egm-brainstorm`) → `/spec` (`egm-draft`) → `/egm-review`, then addyosmani `/plan` → `/build` → `/review` → `/ship`. Use superpowers skills when running subagent-driven or autonomous plan execution. Retired design skills: `brainstorming`, `idea-refine`, `spec-driven-development`, and `to-spec`.

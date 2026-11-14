@@ -5,7 +5,7 @@ disable-model-invocation: true
 
 Read and follow `.cursor/skills/planning-and-task-breakdown/SKILL.md`.
 
-Read the existing spec (SPEC.md or equivalent) and the relevant codebase sections. Then:
+Read the existing design (`design_draft.md`, `docs/designs/`, or SPEC.md) and the relevant codebase sections. Then:
 
 1. Enter plan mode — read only, no code changes
 2. Identify the dependency graph between components

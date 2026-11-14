@@ -17,13 +17,39 @@ See also: [references/skills-upstream-catalog.md](../references/skills-upstream-
 | `graphify.mdc` | Template | Knowledge-graph queries |
 | `archify-diagram.mdc` | Template | README and ARCHITECTURE runtime diagram |
 
-**Precedence:** template non-negotiables → ponytail → karpathy → i-have-adhd → domain skills.
+**Precedence:** template non-negotiables → ponytail → karpathy → i-have-adhd → Elephant-Goldfish (design) → domain skills.
 
-## Lifecycle (addyosmani — primary)
+## Design (Elephant-Goldfish)
+
+Package root: `.cursor/egm` (skills, reviewer personas, and document standards). Cursor loads the same skills from `.cursor/skills/egm-*`.
+
+| Command | Skill | Use it to |
+|---------|-------|-----------|
+| `/brainstorm`, `/egm-brainstorm` | `egm-brainstorm` | Test an idea and write a concept brief |
+| `/spec`, `/egm-draft`, `/to-spec` | `egm-draft` | Turn a brief into a design document |
+| `/egm-review` | `egm-review` | Review a design with fresh-context reviewers |
+| `/egm-resolve` | `egm-resolve` | Work through review findings |
+| `/egm-bootstrap` | `egm-bootstrap` | Document an existing codebase |
+| `/egm-review-loop` | `egm-review-loop` | Run a chosen reviewer group |
+| `/egm-drift-report` | `egm-drift-report` | Compare docs with the current code |
+
+These skills replace `brainstorming`, `idea-refine`, `spec-driven-development`, and `to-spec`.
+
+### How to design a feature
+
+1. Read `.cursor/egm/docs/cursor.md`.
+2. Run `/brainstorm`. Agree the concept brief.
+3. Run `/spec`. Review each section of the draft.
+4. Run `/egm-review` on the draft path. Approve the design.
+5. Run `/plan`. Then run `/build`.
+
+Start a new task for each reviewer. Do not review in the parent conversation.
+
+## Lifecycle (addyosmani — build and ship)
 
 | Command | Primary skill(s) |
 |---------|------------------|
-| `/spec` | `spec-driven-development` |
+| `/spec` | `egm-draft` |
 | `/plan` | `planning-and-task-breakdown` |
 | `/build` | `incremental-implementation` + `test-driven-development` |
 | `/test` | `test-driven-development` |
@@ -38,7 +64,6 @@ Use addyosmani lifecycle by default. Superpowers skills below complement autonom
 
 | Skill | Use when |
 |-------|----------|
-| `brainstorming` | `/brainstorm` — design before code |
 | `writing-plans` | Detailed implementation plans |
 | `executing-plans` | Batch plan execution |
 | `subagent-driven-development` | Parallel subagent tasks |
@@ -60,7 +85,7 @@ Use addyosmani lifecycle by default. Superpowers skills below complement autonom
 | `diagnosing-bugs` | Disciplined debug loop |
 | `mp-tdd` | Red-green-refactor TDD |
 | `improve-codebase-architecture` | Architecture deepening survey |
-| `to-spec`, `implement`, `to-tickets`, `triage`, `ask-matt` | Spec and delivery helpers |
+| `implement`, `to-tickets`, `triage`, `ask-matt` | Delivery helpers. `/to-spec` now runs `egm-draft` |
 | `mp-code-review`, `domain-modeling` | Review and domain language |
 | `setup-matt-pocock-skills` | One-time project setup |
 
