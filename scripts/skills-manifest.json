@@ -23,7 +23,7 @@
     {
       "id": "addyosmani-agent-skills",
       "repo": "https://github.com/addyosmani/agent-skills.git",
-      "ref": "0.6.14",
+      "ref": "0.6.19",
       "license_note": "MIT",
       "install": {
         "type": "full-tree",
@@ -217,7 +217,7 @@
     {
       "id": "archify",
       "repo": "https://github.com/tt-a1i/archify.git",
-      "ref": "v3.2.0",
+      "ref": "v3.3.5",
       "license_note": "MIT",
       "install": {
         "type": "allowlist",
@@ -228,7 +228,7 @@
     {
       "id": "elephant-goldfish-model",
       "repo": "https://github.com/google/elephant-goldfish-model.git",
-      "ref": "v0.1.1",
+      "ref": "v0.2.0",
       "license_note": "Apache-2.0",
       "install": {
         "type": "egm",

@@ -58,7 +58,7 @@ def _assert_ponytail_assets(output_path: Path) -> None:
     assert rule_path.is_file(), "missing always-on ponytail rule"
     rule_text = rule_path.read_text(encoding="utf-8")
     assert "alwaysApply: true" in rule_text
-    assert "YAGNI" in rule_text
+    assert "lazy senior developer" in rule_text
 
     version_path = output_path / "PONYTAIL_VERSION"
     assert version_path.is_file(), "missing PONYTAIL_VERSION pin file"

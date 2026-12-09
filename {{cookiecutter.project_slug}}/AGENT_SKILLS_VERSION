@@ -1,6 +1,6 @@
-ref=0.6.14
-sha=eb07f19f52c2669f2364897aaa293e2aaddd7b1c
-describe=0.6.14
+ref=0.6.19
+sha=57d90c8b288b6d87787e6451f24af6e095ef4488
+describe=0.6.19
 source=https://github.com/addyosmani/agent-skills.git
-synced_at=2026-10-30T23:49:07Z
+synced_at=2026-12-09T19:45:15Z
 # Deprecated: see SKILLS_LOCK.json
