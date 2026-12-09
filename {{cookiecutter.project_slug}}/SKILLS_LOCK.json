@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-11-12T19:29:38Z",
+  "synced_at": "2026-12-09T19:45:15Z",
   "sources": {
     "addyosmani-agent-skills": {
-      "ref": "0.6.14",
-      "sha": "eb07f19f52c2669f2364897aaa293e2aaddd7b1c",
-      "describe": "0.6.14",
+      "ref": "0.6.19",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "describe": "0.6.19",
       "repo": "https://github.com/addyosmani/agent-skills.git",
       "skills": [
         "debugging-and-error-recovery",
@@ -12,6 +12,7 @@
         "test-driven-development",
         "planning-and-task-breakdown",
         "incremental-implementation",
+        "accessibility-engineering",
         "api-and-interface-design",
         "ci-cd-and-automation",
         "context-engineering",
@@ -31,7 +32,7 @@
         "git-workflow-and-versioning",
         "documentation-and-adrs"
       ],
-      "skill_count": 23
+      "skill_count": 24
     },
     "ponytail": {
       "ref": "v5.3.3",
@@ -50,8 +51,8 @@
     },
     "superpowers": {
       "ref": "main",
-      "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
-      "describe": "v7.0.1",
+      "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "describe": "v7.0.2",
       "repo": "https://github.com/obra/superpowers.git",
       "skills": [
         "writing-plans",
@@ -72,8 +73,8 @@
     },
     "anthropics-skills": {
       "ref": "main",
-      "sha": "ca45fc496a3436251f191354091d557da31c15b5",
-      "describe": "ca45fc4",
+      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "describe": "c82f95b",
       "repo": "https://github.com/anthropics/skills.git",
       "skills": [
         "skill-creator",
@@ -103,8 +104,8 @@
     },
     "mattpocock-skills": {
       "ref": "main",
-      "sha": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
-      "describe": "a496f55",
+      "sha": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "describe": "1fffdf0",
       "repo": "https://github.com/mattpocock/skills.git",
       "skills": [
         "grill-with-docs",
@@ -123,8 +124,8 @@
     },
     "ui-ux-pro-max": {
       "ref": "main",
-      "sha": "9a3f14f7423037ccb8feeb4fee7482291b9c820e",
-      "describe": "9a3f14f",
+      "sha": "7a2be2524d438f1b9518172cdefcafde63d8ef9a",
+      "describe": "7a2be25",
       "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
       "skills": [
         "ui-ux-pro-max"
@@ -133,8 +134,8 @@
     },
     "taste-skill": {
       "ref": "main",
-      "sha": "12af471f627f866411b4bd785b19646d3672784c",
-      "describe": "v2.1.5",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "describe": "952435f",
       "repo": "https://github.com/leonxlnx/taste-skill.git",
       "skills": [
         "taste-skill"
@@ -153,8 +154,8 @@
     },
     "i-have-adhd": {
       "ref": "main",
-      "sha": "1ecea1993b7fce257ffbd686c070948b5e07eda6",
-      "describe": "v0.4.1",
+      "sha": "e32d02007cdb317887b52327ea66da0cc9c7a319",
+      "describe": "e32d020",
       "repo": "https://github.com/ayghri/i-have-adhd.git",
       "skills": [
         "i-have-adhd"
@@ -163,8 +164,8 @@
     },
     "caveman": {
       "ref": "main",
-      "sha": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
-      "describe": "9b68f7e",
+      "sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "describe": "c5fea1e",
       "repo": "https://github.com/JuliusBrussee/caveman.git",
       "skills": [
         "caveman"
@@ -172,9 +173,9 @@
       "skill_count": 1
     },
     "archify": {
-      "ref": "v3.2.0",
-      "sha": "208acba8d412335185b2056fedf54b3405df43fb",
-      "describe": "v3.2.0",
+      "ref": "v3.3.5",
+      "sha": "9045d28304f325409b5170198633bb653fc203b9",
+      "describe": "v3.3.5",
       "repo": "https://github.com/tt-a1i/archify.git",
       "skills": [
         "archify"
@@ -182,9 +183,9 @@
       "skill_count": 1
     },
     "elephant-goldfish-model": {
-      "ref": "v0.1.1",
-      "sha": "dea7761de06ce5b51c177ebb9bba0469f24af5a4",
-      "describe": "v0.1.1",
+      "ref": "v0.2.0",
+      "sha": "95a088f4348798a1e0053d026d27d9b4b81ec613",
+      "describe": "v0.2.0",
       "repo": "https://github.com/google/elephant-goldfish-model.git",
       "skills": [
         "egm-bootstrap",
