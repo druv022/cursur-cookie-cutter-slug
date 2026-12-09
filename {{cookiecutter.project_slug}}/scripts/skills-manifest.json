@@ -5,6 +5,12 @@
     "awesome-agentic-patterns",
     "graphify"
   ],
+  "retired_skills": [
+    "brainstorming",
+    "idea-refine",
+    "spec-driven-development",
+    "to-spec"
+  ],
   "global_rename": {
     "test-driven-development": "superpowers-test-driven-development",
     "tdd": "mp-tdd",
@@ -51,7 +57,6 @@
         "skills_path": "skills"
       },
       "skills": [
-        "brainstorming",
         "writing-plans",
         "executing-plans",
         "subagent-driven-development",
@@ -124,7 +129,6 @@
         "diagnosing-bugs",
         "tdd",
         "improve-codebase-architecture",
-        "to-spec",
         "implement",
         "code-review",
         "domain-modeling",
@@ -220,6 +224,31 @@
         "skills_path": "."
       },
       "skills": ["archify"]
+    },
+    {
+      "id": "elephant-goldfish-model",
+      "repo": "https://github.com/google/elephant-goldfish-model.git",
+      "ref": "v0.1.1",
+      "license_note": "Apache-2.0",
+      "install": {
+        "type": "egm",
+        "package_dir": ".cursor/egm"
+      },
+      "skills": [
+        "egm-bootstrap",
+        "egm-brainstorm",
+        "egm-draft",
+        "egm-drift-report",
+        "egm-resolve",
+        "egm-review",
+        "egm-review-loop"
+      ],
+      "replaces": [
+        "brainstorming",
+        "idea-refine",
+        "spec-driven-development",
+        "to-spec"
+      ]
     }
   ],
   "reference_catalogs": [
@@ -237,8 +266,48 @@
   "template_commands": [
     {
       "name": "brainstorm",
-      "description": "Structured design exploration before coding",
-      "skill": "brainstorming"
+      "description": "Explore an idea with project context and write a concept brief",
+      "skill": "egm-brainstorm"
+    },
+    {
+      "name": "egm-brainstorm",
+      "description": "Explore an idea with project context and write a concept brief",
+      "skill": "egm-brainstorm"
+    },
+    {
+      "name": "egm-draft",
+      "description": "Turn a concept brief into a design document",
+      "skill": "egm-draft"
+    },
+    {
+      "name": "egm-review",
+      "description": "Review a design with fresh-context reviewers",
+      "skill": "egm-review"
+    },
+    {
+      "name": "egm-resolve",
+      "description": "Work through Elephant-Goldfish review findings",
+      "skill": "egm-resolve"
+    },
+    {
+      "name": "egm-bootstrap",
+      "description": "Create or update docs for an existing codebase",
+      "skill": "egm-bootstrap"
+    },
+    {
+      "name": "egm-review-loop",
+      "description": "Run a configured group of fresh-context reviewers",
+      "skill": "egm-review-loop"
+    },
+    {
+      "name": "egm-drift-report",
+      "description": "Compare checked-in documents with the current source code",
+      "skill": "egm-drift-report"
+    },
+    {
+      "name": "to-spec",
+      "description": "Turn the current thread into an Elephant-Goldfish design draft",
+      "skill": "egm-draft"
     },
     {
       "name": "grill-with-docs",
@@ -258,7 +327,8 @@
     {
       "name": "constraints",
       "description": "Define and enforce this project's quality bar (CONSTRAINTS.md)",
-      "skill": "constraint-driven-development"
+      "skill": "constraint-driven-development",
+      "preserve_existing": true
     }
   ]
 }

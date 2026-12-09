@@ -17,6 +17,7 @@ To add more skills, edit `scripts/skills-manifest.json` and run `./scripts/updat
 - **i-have-adhd**: https://github.com/ayghri/i-have-adhd.git (MIT)
 - **caveman**: https://github.com/JuliusBrussee/caveman.git (MIT)
 - **archify**: https://github.com/tt-a1i/archify.git (MIT)
+- **elephant-goldfish-model**: https://github.com/google/elephant-goldfish-model.git (Apache-2.0)
 
 ## Full upstream catalogs (not all vendored)
 

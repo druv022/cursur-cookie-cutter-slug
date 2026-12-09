@@ -19,6 +19,7 @@ VALID_INSTALL_TYPES = {
     "allowlist",
     "composite",
     "rule-and-skill",
+    "egm",
 }
 
 
@@ -46,6 +47,8 @@ def _target_skill_names(manifest: dict) -> list[str]:
                     names.append(comp["target_name"])
         elif install_type == "rule-and-skill":
             names.append(source["install"]["skill_target"])
+        elif install_type == "egm":
+            names.extend(source.get("skills", []))
     return names
 
 
@@ -129,7 +132,9 @@ def test_template_has_update_skills_assets() -> None:
 
 def test_template_has_key_upstream_skills() -> None:
     expected = (
-        "brainstorming",
+        "egm-brainstorm",
+        "egm-draft",
+        "egm-review",
         "grill-with-docs",
         "karpathy-guidelines",
         "i-have-adhd",
@@ -142,6 +147,27 @@ def test_template_has_key_upstream_skills() -> None:
     skills_dir = TEMPLATE_ROOT / ".cursor" / "skills"
     for name in expected:
         assert (skills_dir / name / "SKILL.md").is_file(), f"missing skill: {name}"
+
+
+def test_retired_design_skills_are_absent() -> None:
+    manifest = _load_manifest()
+    skills_dir = TEMPLATE_ROOT / ".cursor" / "skills"
+    for name in manifest["retired_skills"]:
+        assert not (skills_dir / name).exists(), f"retired skill still vendored: {name}"
+
+
+def test_egm_package_is_vendored() -> None:
+    package = TEMPLATE_ROOT / ".cursor" / "egm"
+    assert (package / ".cursor-plugin" / "plugin.json").is_file()
+    assert (package / "agents").is_dir()
+    assert (package / "resources").is_dir()
+    assert (package / "docs" / "cursor.md").is_file()
+    rule = (TEMPLATE_ROOT / ".cursor" / "rules" / "egm.mdc").read_text(encoding="utf-8")
+    assert ".cursor/egm" in rule
+    assert "ascend three directories" not in rule
+    assert (TEMPLATE_ROOT / ".cursor" / "agents" / "design_critic.md").is_file()
+    catalog = (TEMPLATE_ROOT / "references" / "skills-upstream-catalog.md").read_text(encoding="utf-8")
+    assert "elephant-goldfish-model" in catalog
 
 
 def test_references_catalog_and_licenses_exist() -> None:

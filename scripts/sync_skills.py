@@ -42,6 +42,121 @@ def escape_cookiecutter_braces(text: str) -> str:
     return text.replace("{{ '{{' }}", "{ {").replace("{{ '}}' }}", "} }")
 
 
+_EGM_ASCEND_RE = re.compile(
+    r"Before execution, identify the absolute path of the selected EGM SKILL\.md\.\n"
+    r"For EGM_ROOT/skills/<[^>\n]+>/SKILL\.md, ascend three directories to EGM_ROOT\.\n"
+    r"Confirm that EGM_ROOT/\.cursor-plugin/plugin\.json,\n"
+    r"EGM_ROOT/agents/, EGM_ROOT/resources/, and EGM_ROOT/docs/cursor\.md exist\.\n"
+    r"If the skill path is unavailable, ask for the installed package's absolute path\.\n"
+)
+
+_EGM_VENDORED_PATHS = (
+    "EGM_ROOT is the workspace directory `.cursor/egm`.\n"
+    "Cursor also loads each skill from `.cursor/skills/<name>/SKILL.md`.\n"
+    "That file matches `EGM_ROOT/skills/<name>/SKILL.md`.\n"
+    "Confirm that EGM_ROOT/.cursor-plugin/plugin.json,\n"
+    "EGM_ROOT/agents/, EGM_ROOT/resources/, and EGM_ROOT/docs/cursor.md exist.\n"
+)
+
+_EGM_PATH_OVERRIDE = (
+    "Vendored layout: EGM_ROOT is `.cursor/egm` under the workspace root.\n"
+    "Do not ascend from `.cursor/skills/<name>/SKILL.md` to find it.\n"
+    "Resolve agents/, resources/, and docs/ against `.cursor/egm`.\n\n"
+)
+
+EGM_PACKAGE_PATHS = (
+    ".cursor-plugin",
+    "skills",
+    "agents",
+    "resources",
+    "docs",
+    "LICENSE",
+)
+
+SKILL_NAME_REPLACEMENTS: dict[str, dict[str, str]] = {
+    ".cursor/skills/using-agent-skills/SKILL.md": {
+        "idea-refine": "egm-brainstorm",
+        "spec-driven-development": "egm-draft",
+    },
+    ".cursor/skills/interview-me/SKILL.md": {
+        "`idea-refine` generates variations from an idea": "`egm-brainstorm` tests an idea and writes a concept brief",
+        "`spec-driven-development` writes the requirements down": "`egm-draft` writes the design document",
+        "hand off to `idea-refine` to generate variations against the now-explicit intent": "hand off to `egm-brainstorm` to test that intent and write a concept brief",
+        "hand off to `spec-driven-development` to write it down": "hand off to `egm-draft` to write the design down",
+        "idea-refine": "egm-brainstorm",
+        "spec-driven-development": "egm-draft",
+    },
+    ".cursor/skills/using-superpowers/SKILL.md": {
+        "superpowers:brainstorming": "egm-brainstorm",
+        "superpowers:egm-brainstorm": "egm-brainstorm",
+        "brainstorming": "egm-brainstorm",
+    },
+    ".cursor/skills/awesome-agentic-patterns/SKILL.md": {
+        "spec-driven-development": "egm-draft",
+    },
+}
+
+EGM_ROUTER_MARKER = "<!-- egm-routing -->"
+EGM_ROUTER_NOTE = """<!-- egm-routing -->
+Design exploration and specifications use Elephant-Goldfish skills. Package root: `.cursor/egm`.
+
+- Explore an idea: `egm-brainstorm`
+- Write the design: `egm-draft`
+- Review with fresh context: `egm-review`
+
+"""
+
+SPEC_COMMAND = """---
+description: Draft a design with Elephant-Goldfish before writing code
+disable-model-invocation: true
+---
+
+Read and follow `.cursor/skills/egm-draft/SKILL.md`.
+
+EGM package root: `.cursor/egm`. Resolve `agents/`, `resources/`, and `docs/` from that directory. Read `.cursor/egm/docs/cursor.md` before the skill.
+
+If no concept brief exists yet, read and follow `.cursor/skills/egm-brainstorm/SKILL.md` first.
+"""
+
+PLAN_SPEC_OLD = "Read the existing spec (SPEC.md or equivalent)"
+PLAN_SPEC_NEW = "Read the existing design (`design_draft.md`, `docs/designs/`, or SPEC.md)"
+
+
+def adapt_egm_cursor_rule(text: str) -> str:
+    updated, count = _EGM_ASCEND_RE.subn(_EGM_VENDORED_PATHS, text, count=1)
+    if count == 1:
+        return updated
+    if _EGM_PATH_OVERRIDE.strip() in text:
+        return text
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            insert_at = end + len("\n---")
+            if text[insert_at:insert_at + 1] == "\n":
+                insert_at += 1
+            return text[:insert_at] + "\n" + _EGM_PATH_OVERRIDE + text[insert_at:]
+    return _EGM_PATH_OVERRIDE + text
+
+
+def replace_skill_names(text: str, mapping: dict[str, str]) -> str:
+    for old, new in mapping.items():
+        if re.fullmatch(r"[A-Za-z0-9-]+", old):
+            text = re.sub(rf"\b{re.escape(old)}\b", new, text)
+        else:
+            text = text.replace(old, new)
+    return text
+
+
+def copy_package_entry(src: Path, dst: Path) -> None:
+    if not src.exists():
+        raise FileNotFoundError(src)
+    if src.is_dir():
+        copy_tree(src, dst)
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+
+
 def adapt_claude_command(content: str) -> str:
     content = re.sub(
         r"Invoke the agent-skills:([a-z0-9-]+) skill\.",
@@ -160,7 +275,7 @@ class SkillsSyncer:
         skills_dst = self.project_root / ".cursor" / "skills"
         skills_dst.mkdir(parents=True, exist_ok=True)
         synced: list[str] = []
-        exclude = set(self.preserve_local)
+        exclude = set(self.preserve_local) | set(self.manifest.get("retired_skills", []))
         for item in skills_src.iterdir():
             if not item.is_dir():
                 continue
@@ -222,8 +337,10 @@ class SkillsSyncer:
         rename = source.get("rename", {})
         skip_if = source.get("skip_if_exists", []) + self.manifest.get("skip_if_exists", [])
         synced: list[str] = []
+        retired = set(self.manifest.get("retired_skills", []))
         for skill in source.get("skills", []):
-            if skill in source.get("skip", []):
+            target = target_name("", skill, rename)
+            if skill in source.get("skip", []) or skill in retired or target in retired:
                 continue
             result = install_allowlist_skill(
                 repo_root,
@@ -327,9 +444,19 @@ Read and follow `.cursor/skills/{skill_name}/SKILL.md` when relevant.
             if cmd.get("script"):
                 continue
             path = self.project_root / ".cursor" / "commands" / f"{cmd['name']}.md"
+            if cmd.get("preserve_existing") and path.is_file():
+                continue
+            hint = ""
+            if str(cmd.get("skill", "")).startswith("egm-"):
+                hint = (
+                    "\nEGM package root: `.cursor/egm`. "
+                    "Resolve `agents/`, `resources/`, and `docs/` from that directory. "
+                    "Read `.cursor/egm/docs/cursor.md` before the skill.\n"
+                )
             body = (
                 f"---\ndescription: {cmd['description']}\n---\n\n"
                 f"Read and follow `.cursor/skills/{cmd['skill']}/SKILL.md`.\n"
+                f"{hint}"
             )
             path.write_text(body, encoding="utf-8")
 
@@ -390,6 +517,12 @@ Read and follow `.cursor/skills/{skill_name}/SKILL.md` when relevant.
     def write_lock_and_legacy_versions(self) -> None:
         self.lock["synced_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         lock_path = self.project_root / "SKILLS_LOCK.json"
+        if self.source_filter and lock_path.is_file():
+            existing = json.loads(lock_path.read_text(encoding="utf-8"))
+            sources = existing.get("sources", {})
+            sources.update(self.lock.get("sources", {}))
+            self.lock["sources"] = sources
+        self._strip_retired_from_lock()
         lock_path.write_text(json.dumps(self.lock, indent=2) + "\n", encoding="utf-8")
         agent = self.lock["sources"].get("addyosmani-agent-skills")
         if agent:
@@ -415,6 +548,115 @@ Read and follow `.cursor/skills/{skill_name}/SKILL.md` when relevant.
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(manifest_src, dst)
 
+    def copy_sync_script(self) -> None:
+        src = Path(__file__).resolve()
+        dst = self.project_root / "scripts" / "sync_skills.py"
+        if src != dst.resolve():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+
+    def _strip_retired_from_lock(self) -> None:
+        retired = set(self.manifest.get("retired_skills", []))
+        for entry in self.lock.get("sources", {}).values():
+            skills = entry.get("skills")
+            if not isinstance(skills, list):
+                continue
+            kept = [name for name in skills if name not in retired]
+            entry["skills"] = kept
+            entry["skill_count"] = len(kept)
+
+    def retired_names(self) -> set[str]:
+        names = set(self.manifest.get("retired_skills", []))
+        for source in self.manifest.get("sources", []):
+            names.update(source.get("replaces", []))
+        return names
+
+    def apply_retirement(self) -> None:
+        skills_dir = self.project_root / ".cursor" / "skills"
+        for name in sorted(self.retired_names()):
+            dst = skills_dir / name
+            if dst.exists():
+                shutil.rmtree(dst)
+
+    def apply_egm_routing(self) -> None:
+        for rel, mapping in SKILL_NAME_REPLACEMENTS.items():
+            path = self.project_root / rel
+            if not path.is_file():
+                continue
+            path.write_text(replace_skill_names(path.read_text(encoding="utf-8"), mapping), encoding="utf-8")
+        router = self.project_root / ".cursor" / "skills" / "using-agent-skills" / "SKILL.md"
+        if router.is_file():
+            text = router.read_text(encoding="utf-8")
+            if EGM_ROUTER_MARKER not in text:
+                if text.startswith("---"):
+                    end = text.find("\n---", 3)
+                    if end != -1:
+                        insert_at = end + len("\n---")
+                        if text[insert_at:insert_at + 1] == "\n":
+                            insert_at += 1
+                        text = text[:insert_at] + "\n" + EGM_ROUTER_NOTE + text[insert_at:]
+                    else:
+                        text = EGM_ROUTER_NOTE + text
+                else:
+                    text = EGM_ROUTER_NOTE + text
+                router.write_text(text, encoding="utf-8")
+        commands = self.project_root / ".cursor" / "commands"
+        commands.mkdir(parents=True, exist_ok=True)
+        (commands / "spec.md").write_text(SPEC_COMMAND, encoding="utf-8")
+        plan = commands / "plan.md"
+        if plan.is_file():
+            plan_text = plan.read_text(encoding="utf-8")
+            if PLAN_SPEC_OLD in plan_text:
+                plan.write_text(plan_text.replace(PLAN_SPEC_OLD, PLAN_SPEC_NEW), encoding="utf-8")
+
+    def sync_egm(self, source: dict[str, Any], repo_root: Path) -> list[str]:
+        skill_names = list(source.get("skills", []))
+        if not skill_names:
+            raise ValueError(f"{source['id']} egm install requires a skills list")
+        package_rel = source["install"].get("package_dir", ".cursor/egm")
+        package = self.project_root / package_rel
+        package.mkdir(parents=True, exist_ok=True)
+        for rel in EGM_PACKAGE_PATHS:
+            copy_package_entry(repo_root / rel, package / rel)
+        required = (
+            package / ".cursor-plugin" / "plugin.json",
+            package / "agents",
+            package / "resources",
+            package / "docs" / "cursor.md",
+            package / ".cursor-plugin" / "rules" / "egm.mdc",
+        )
+        missing = [str(path) for path in required if not path.exists()]
+        if missing:
+            raise FileNotFoundError("EGM package is missing: " + ", ".join(missing))
+        sha = run(["git", "-C", str(repo_root), "rev-parse", "HEAD"]).stdout.strip()
+        (package / ".egm-source-sha").write_text(sha + "\n", encoding="utf-8")
+        synced: list[str] = []
+        for skill in skill_names:
+            if skill in self.installed_skills:
+                raise RuntimeError(f"Duplicate skill target name: {skill}")
+            src = package / "skills" / skill
+            if not src.is_dir():
+                raise FileNotFoundError(f"Skill not found: {skill} under {package / 'skills'}")
+            copy_tree(src, self.project_root / ".cursor" / "skills" / skill)
+            self.installed_skills.add(skill)
+            synced.append(skill)
+        agents_src = package / ".cursor-plugin" / "agents"
+        agents_dst = self.project_root / ".cursor" / "agents"
+        agents_dst.mkdir(parents=True, exist_ok=True)
+        if not agents_src.is_dir():
+            raise FileNotFoundError(agents_src)
+        copied_agents = 0
+        for agent_file in agents_src.glob("*.md"):
+            shutil.copy2(agent_file, agents_dst / agent_file.name)
+            copied_agents += 1
+        if copied_agents == 0:
+            raise FileNotFoundError(f"No Cursor reviewer agents in {agents_src}")
+        rule_src = package / ".cursor-plugin" / "rules" / "egm.mdc"
+        rule_dst = self.project_root / ".cursor" / "rules" / "egm.mdc"
+        rule_dst.parent.mkdir(parents=True, exist_ok=True)
+        rule_dst.write_text(adapt_egm_cursor_rule(rule_src.read_text(encoding="utf-8")), encoding="utf-8")
+        return synced
+
     def sync_source(self, source: dict[str, Any]) -> None:
         source_id = source["id"]
         if self.source_filter and source_id != self.source_filter:
@@ -433,6 +675,8 @@ Read and follow `.cursor/skills/{skill_name}/SKILL.md` when relevant.
             synced = self.sync_composite(source, clone_dest)
         elif install_type == "rule-and-skill":
             synced = self.sync_rule_and_skill(source, clone_dest)
+        elif install_type == "egm":
+            synced = self.sync_egm(source, clone_dest)
         else:
             raise ValueError(f"Unknown install type: {install_type}")
         self.lock["sources"][source_id] = {
@@ -452,14 +696,16 @@ Read and follow `.cursor/skills/{skill_name}/SKILL.md` when relevant.
             for source in self.manifest["sources"]:
                 self.sync_source(source)
             self.restore_preserve_local(backup)
-            if not self.source_filter:
-                self.write_template_commands()
-                self.write_update_skills_command()
-                self.write_reference_catalog()
-                self.write_licenses()
-                if manifest_src:
-                    self.copy_manifest_to_project(manifest_src)
-                self.write_lock_and_legacy_versions()
+            self.apply_retirement()
+            self.apply_egm_routing()
+            self.write_template_commands()
+            self.write_update_skills_command()
+            self.write_reference_catalog()
+            self.write_licenses()
+            if manifest_src:
+                self.copy_manifest_to_project(manifest_src)
+            self.copy_sync_script()
+            self.write_lock_and_legacy_versions()
             skill_count = len(list((self.project_root / ".cursor" / "skills").iterdir()))
             print(f"\nDone. {skill_count} skills under .cursor/skills/")
             print(f"Wrote {self.project_root / 'SKILLS_LOCK.json'}")

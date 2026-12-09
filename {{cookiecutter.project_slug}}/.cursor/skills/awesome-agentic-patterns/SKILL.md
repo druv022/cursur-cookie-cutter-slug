@@ -30,7 +30,7 @@ description: >-
 3. **Deep dive** — for selected patterns, fetch the matching file under [patterns/](https://github.com/nibzard/awesome-agentic-patterns/tree/main/patterns) or the corresponding page on [agentic-patterns.com](https://agentic-patterns.com).
 4. **Optional discovery** — if the use case is ambiguous, use the site Decision Explorer / Pattern Packs.
 5. **Apply** — map **1–3** relevant patterns to the current design; cite pattern names and source URLs.
-6. **Compose** — combine with lifecycle skills (`spec-driven-development`, `api-and-interface-design`, `security-and-hardening`, etc.); this skill does not replace them.
+6. **Compose** — combine with lifecycle skills (`egm-draft`, `api-and-interface-design`, `security-and-hardening`, etc.); this skill does not replace them.
 
 ## Categories (orientation only — confirm via live fetch)
 
